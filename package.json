@@ -1,18 +1,20 @@
 {
   "name": "json-api-builder-ui",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "description": "Single source of truth for json-api-builder frontend shells (Bootstrap 5 + json-renderers-build-simple + JSON-to-DOM specs).",
   "type": "module",
-  "main": "./src/v5/index.js",
+  "main": "./src/v6/index.js",
   "exports": {
-    ".": "./src/v5/index.js",
+    ".": "./src/v6/index.js",
     "./v1": "./src/v1/index.js",
     "./v2": "./src/v2/index.js",
     "./v3": "./src/v3/index.js",
     "./v4": "./src/v4/index.js",
-    "./v5": "./src/v5/index.js"
+    "./v5": "./src/v5/index.js",
+    "./v6": "./src/v6/index.js"
   },
   "dependencies": {
+    "json-renderers-build-html": "file:../../ui/json-renderers-build-html",
     "json-to-html-zero": "file:../../ui/json-to-html-zero"
   },
   "scripts": {
