@@ -1,0 +1,7 @@
+[
+  {
+    "event": "click",
+    "selector": "#convertBtnId",
+    "action": "convertAction"
+  }
+]
