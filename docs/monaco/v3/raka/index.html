@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Raka · Input (json-api-builder-ui v3)</title>
+    <link rel="stylesheet" href="./styles/index.css">
+</head>
+
+<body>
+    <header>
+        <div class="title">Raka · JSON Input (json-api-builder-ui v5)</div>
+        <div class="actions">
+            <a href="../" class="btn ghost">← v3</a>
+            <button id="sendBtnId" class="btn" type="button">Send to Poka</button>
+            <a href="../poka/" target="jab-ui-poka" class="btn ghost">Open Poka ↗</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="pane">
+            <div class="pane-bar">
+                <span>document.json (docs/json/index.json)</span>
+                <span id="jsonStatusId">Ready</span>
+            </div>
+            <div id="jsonEditorId" class="editor"></div>
+            <footer class="pane-footer">
+                <span>Channel: BroadcastChannel("json-api-builder-ui")</span>
+                <span id="channelStatusId">Connected</span>
+            </footer>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Poka · Output (json-api-builder-ui v3)</title>
+    <link rel="stylesheet" href="./styles/index.css">
+</head>
+
+<body>
+    <header>
+        <div class="title">Poka · Compiled HTML &amp; Live Preview (json-to-html-zero)</div>
+        <div class="actions">
+            <a href="../" class="btn ghost">← v3</a>
+            <button id="requestBtnId" class="btn" type="button">Request from Raka</button>
+            <button id="copyHtmlBtnId" class="btn ghost" type="button">Copy HTML</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="pane">
+            <div class="pane-bar">
+                <span>Compiled HTML String (window.ks.jsonApiBuilder.ui)</span>
+                <span id="htmlStatusId">Waiting for Raka...</span>
+            </div>
+            <div id="htmlEditorId" class="editor"></div>
+        </section>
+
+        <section class="pane pane-last">
+            <div class="pane-bar">
+                <span>Isolated Full-Document Preview</span>
+                <span id="previewStatusId">iframe srcdoc</span>
+            </div>
+            <iframe id="previewFrameId" class="preview-frame" title="Poka Live Preview" sandbox="allow-scripts"></iframe>
+        </section>
+    </main>
+
+    <footer class="bottom-footer">
+        <span>Channel: BroadcastChannel("json-api-builder-ui")</span>
+        <span id="channelStatusId">Connected</span>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+    <script type="module" src="../../../dist/v5/min.js"></script>
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,12 @@
+[
+  {
+    "event": "click",
+    "selector": "#requestBtnId",
+    "action": "requestSpecAction"
+  },
+  {
+    "event": "click",
+    "selector": "#copyHtmlBtnId",
+    "action": "copyHtmlAction"
+  }
+]
