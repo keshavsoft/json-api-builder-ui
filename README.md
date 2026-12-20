@@ -1,37 +1,47 @@
 # json-api-builder-ui
 
-Single source of truth for `json-api-builder` frontend HTML documents — evolving from raw template strings to pure `@keshavsoft/json-to-dom` JSON specifications.
+Single source of truth for `json-api-builder` frontend HTML documents — pure `@keshavsoft/json-to-dom` JSON specifications exported for both **Node.js** and **browser/GitHub Pages**.
 
 ## Structure
 
 ```text
 json-api-builder-ui/
+├── scripts/
+│   └── sync-latest-json.mjs    # npm run build:json → docs/json/
 ├── docs/
-│   ├── index.html          # Storyteller documentation page
+│   ├── index.html              # Storyteller docs page
+│   ├── json/
+│   │   ├── index.json          # Latest JSON bundle (v4)
+│   │   └── v4/index.json
+│   ├── dist/
+│   │   ├── min.js              # Latest browser bundle (window.ks.jsonApiBuilder.ui)
+│   │   └── v4/min.js
 │   └── monaco/
-│       └── v1/             # Monaco playground (MonacoEditor class + bindings.json)
+│       ├── v1/                 # JSON → HTML
+│       └── v2/                 # JSON → HTML + Live Rendered Preview
 └── src/
-    ├── v1/                 # Raw HTML template string
-    ├── v2/                 # JS @keshavsoft/json-to-dom spec
-    └── v3/                 # Pure document.json + specToHtml()
+    ├── v1/                     # Raw HTML template string
+    ├── v2/                     # JS @keshavsoft/json-to-dom spec
+    ├── v3/                     # Pure document.json + specToHtml()
+    └── v4/                     # Latest default + docs/json & docs/dist exports
 ```
 
-## Usage (`v3`)
+## Browser Usage (`window.ks`)
+
+```html
+<script type="module" src="https://keshavsoft.github.io/json-api-builder-ui/dist/min.js"></script>
+<script type="module">
+    const res = await fetch("https://keshavsoft.github.io/json-api-builder-ui/json/index.json");
+    const { document: spec } = await res.json();
+    const html = window.ks.jsonApiBuilder.ui.toDocumentHtml(spec);
+</script>
+```
+
+## Node.js Usage (`v4`)
 
 ```js
 import { getDocumentSpec, getIndexHtml, pageSpec, specToHtml } from "json-api-builder-ui";
-
-const html = getIndexHtml();
-// Returns <!doctype html> generated from src/v3/document.json
 ```
-
-## Versions
-
-| Version | Export | Source of Truth |
-|---|---|---|
-| `v1` | `json-api-builder-ui/v1` | JS template string (`indexHtml.js`) |
-| `v2` | `json-api-builder-ui/v2` | JS object (`documentSpec.js`) |
-| `v3` | `json-api-builder-ui` / `json-api-builder-ui/v3` | Pure JSON (`document.json`) |
 
 ## License
 
